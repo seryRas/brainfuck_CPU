@@ -35,17 +35,21 @@ endif
 all:	ghdl
 
 clean:
-	$(GHDL_BINARY) --clean --workdir=$(WORK_DIR) --work=work
-	$(GHDL_BINARY) --clean --workdir=$(WORK_DIR) --work=work2
+	if [ -d "$(WORK_DIR)" ]; then \
+		$(GHDL_BINARY) --clean --workdir=$(WORK_DIR) --work=work; \
+		$(GHDL_BINARY) --clean --workdir=$(WORK_DIR) --work=work2; \
+	fi
     
 
 ghdl:	$(VHDL_SRC)
+	mkdir -p $(WORK_DIR)
 	$(GHDL_BINARY) -i --ieee=synopsys -fexplicit --workdir=$(WORK_DIR) --work=work $(VHDL_SRC)
 	$(GHDL_BINARY) -m --ieee=synopsys -fexplicit --workdir=$(WORK_DIR) -P$(WORK_DIR) --work=work $(TOPLEVEL)
 	$(GHDL_BINARY) -r --ieee=synopsys -fexplicit --workdir=$(WORK_DIR) -P$(WORK_DIR) --work=work $(TOPLEVEL) --vpi=$(GHDL_VPI) --wave=$(WORK_DIR)/wave.ghw 
 
 
 $(VHDL_SYNTH_SRC):	$(VHDL_SRC)
+	mkdir -p $(WORK_DIR)
 	$(GHDL_BINARY) -i --ieee=synopsys -fexplicit --workdir=$(WORK_DIR) --work=work $(VHDL_SRC)
 	$(GHDL_BINARY) -m --ieee=synopsys -fexplicit --workdir=$(WORK_DIR) -P$(WORK_DIR) --work=work $(TOPLEVEL)
 	$(GHDL_BINARY) --synth --latches --ieee=synopsys -fexplicit --workdir=$(WORK_DIR) --out=raw-vhdl --work=work $(TOPLEVEL) >$(VHDL_SYNTH_SRC)
@@ -53,6 +57,7 @@ $(VHDL_SYNTH_SRC):	$(VHDL_SRC)
 synthesized:	$(VHDL_SYNTH_SRC)
 # synthesize the module
 # simulate the synthesized module
+	mkdir -p $(WORK_DIR)
 	$(GHDL_BINARY) -i --ieee=synopsys -fexplicit --workdir=$(WORK_DIR) --work=work2 $(VHDL_SYNTH_SRC)
 	$(GHDL_BINARY) -m --ieee=synopsys -fexplicit --workdir=$(WORK_DIR) -P$(WORK_DIR) --work=work2 $(TOPLEVEL)
 	$(GHDL_BINARY) -r --ieee=synopsys -fexplicit --workdir=$(WORK_DIR) -P$(WORK_DIR) --work=work2 $(TOPLEVEL) --vpi=$(GHDL_VPI) --wave=$(WORK_DIR)/wave.ghw 

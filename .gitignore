@@ -1,0 +1,25 @@
+# Python virtual environments & bytecode
+env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Simulation waveforms & GHDL / Questa / Vivado build artifacts
+*.ghw
+*.vcd
+*.cf
+zadani/test/build/
+zadani/test/work/
+zadani/test/results.xml
+zadani/test/log.txt
+zadani/test/modelsim.ini
+zadani/test/transcript
+zadani/test/vsim.wlf
+*.jou
+*.log
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db

@@ -115,7 +115,6 @@ async def test_login(dut, uid=''):
 #Odkomentujte jeden z nasledujicich radku pro zarazeni do testu
 #@tb_test(skip=True) #test se nespousti automaticky, spustit lze volanim TESTCASE=test_printf make
 #@tb_test() #test se spousti automaticky
-
 async def test_printf(dut):
     """Program which emulates printing of %d """
 

@@ -1,0 +1,3 @@
+# Mark course-provided test harness and FPGA demo files as vendored
+# so GitHub language statistics reflect the VHDL CPU implementation.
+zadani/test/** linguist-vendored
